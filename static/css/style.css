@@ -1,0 +1,134 @@
+:root {
+    --bg: #e9fff2;
+    --card: #ffffff;
+    --text: #143322;
+    --accent: #12b76a;
+    --accent-dark: #0f8d54;
+    --danger: #d92d20;
+    --border: #d0ead8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#startOverlay {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    color: #fff;
+    text-align: center;
+    padding: 24px;
+}
+
+#startText {
+    font-size: 28px;
+    line-height: 1.4;
+    max-width: 700px;
+}
+
+#appShell {
+    padding: 24px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 18px;
+}
+
+.intro-card {
+    margin-bottom: 20px;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 20px;
+}
+
+.video-toolbar,
+.controls,
+.metric {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+video {
+    width: 100%;
+    border-radius: 16px;
+    background: #111;
+    min-height: 380px;
+    object-fit: cover;
+}
+
+button,
+select {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    font-size: 15px;
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--accent-dark);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.objects-list {
+    padding-left: 18px;
+    margin: 0;
+}
+
+.objects-list li {
+    margin-bottom: 8px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+@media (max-width: 900px) {
+    .grid-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #startText {
+        font-size: 22px;
+    }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indoor Navigation Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <div id="startOverlay">
+        <div id="startText">Tap anywhere to start the indoor navigation demo</div>
+    </div>
+
+    <main id="appShell" class="hidden">
+        <section class="card intro-card">
+            <h1>Indoor Navigation for Visually Impaired</h1>
+            <p id="statusMsg">Initializing camera, AprilTag localization, obstacle detection, and Wi-Fi fingerprinting...</p>
+        </section>
+
+        <section class="grid-layout">
+            <div class="card video-card">
+                <div class="video-toolbar">
+                    <label for="cameraSelect">Camera</label>
+                    <select id="cameraSelect"></select>
+                    <button id="refreshCamerasBtn">Refresh Cameras</button>
+                </div>
+
+                <video id="video" autoplay playsinline muted></video>
+
+                <div class="controls">
+                    <button id="startDetectionBtn">Start Detection</button>
+                    <button id="stopDetectionBtn" disabled>Stop Detection</button>
+                </div>
+
+                <canvas id="captureCanvas" class="hidden"></canvas>
+                <canvas id="localizationCanvas" class="hidden"></canvas>
+            </div>
+
+            <div class="card info-card">
+                <h2>Live Result</h2>
+
+                <div class="metric"><span>Location:</span> <strong id="locationValue">--</strong></div>
+                <div class="metric"><span>Localization:</span> <strong id="localizationState">Idle</strong></div>
+                <div class="metric"><span>Best Tag:</span> <strong id="tagIdValue">--</strong></div>
+                <div class="metric"><span>Anchor:</span> <strong id="anchorValue">--</strong></div>
+                <div class="metric"><span>Visible Tags:</span> <strong id="visibleTagsValue">0</strong></div>
+                <div class="metric"><span>Range:</span> <strong id="rangeValue">--</strong></div>
+                <div class="metric"><span>Forward z:</span> <strong id="forwardValue">--</strong></div>
+                <div class="metric"><span>Lateral x:</span> <strong id="lateralValue">--</strong></div>
+                <div class="metric"><span>Yaw:</span> <strong id="yawValue">--</strong></div>
+
+                <hr />
+
+                <div class="metric"><span>Wi-Fi Scanner:</span> <strong id="wifiScannerState">Idle</strong></div>
+                <div class="metric"><span>Wi-Fi Prediction:</span> <strong id="wifiPredictionValue">Waiting for scan...</strong></div>
+                <div class="metric"><span>Predicted Coordinate:</span> <strong id="wifiCoordinateValue">--</strong></div>
+                <div class="metric"><span>Matched Features:</span> <strong id="wifiMatchedValue">0</strong></div>
+                <div class="metric"><span>Visible Networks:</span> <strong id="wifiNetworksValue">0</strong></div>
+                <div class="metric"><span>Last Updated:</span> <strong id="wifiUpdatedValue">--</strong></div>
+                <div class="metric"><span>Top Signals:</span> <strong id="wifiSignalsValue">--</strong></div>
+                <div class="metric"><span>Wi-Fi Error:</span> <strong id="wifiErrorValue">--</strong></div>
+
+                <hr />
+
+                <div class="metric"><span>System:</span> <strong id="systemState">Idle</strong></div>
+                <div class="metric"><span>Detection:</span> <strong id="detectionValue">Scanning...</strong></div>
+                <div class="metric"><span>Inference:</span> <strong id="inferenceValue">--</strong></div>
+                <div class="metric"><span>Speech:</span> <strong id="speechValue">--</strong></div>
+                <div class="metric"><span>People:</span> <strong id="personCountValue">0</strong></div>
+                <div class="metric"><span>Crowd Level:</span> <strong id="crowdLevelValue">CLEAR</strong></div>
+
+                <h3>Detected Objects</h3>
+                <ul id="objectsList" class="objects-list">
+                    <li>No detections yet.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <div class="sr-only" aria-live="polite" id="statusText"></div>
+    <script src="{{ url_for('static', filename='js/localization.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/obstacle.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/wifi.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
