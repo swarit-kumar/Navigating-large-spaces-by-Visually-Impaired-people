@@ -1,0 +1,107 @@
+{
+  "areas": {
+    "P1": {
+      "label": "Area P1",
+      "neighbors": [
+        "P2"
+      ],
+      "floor": null,
+      "transitions": {}
+    },
+    "P2": {
+      "label": "Area P2",
+      "neighbors": [
+        "P1",
+        "P3"
+      ],
+      "floor": null,
+      "transitions": {}
+    },
+    "P3": {
+      "label": "Area P3",
+      "neighbors": [
+        "P2"
+      ],
+      "floor": null,
+      "transitions": {}
+    }
+  },
+  "tags": {
+    "0": {
+      "name": "T0",
+      "location": "Hall Start",
+      "area": "P1"
+    },
+    "1": {
+      "name": "T1",
+      "location": "A301",
+      "area": "P1"
+    },
+    "2": {
+      "name": "T2",
+      "location": "A302",
+      "area": "P2"
+    },
+    "3": {
+      "name": "T3",
+      "location": "A303",
+      "area": "P2"
+    },
+    "4": {
+      "name": "T4",
+      "location": "Discussion Room",
+      "area": "P3"
+    },
+    "5": {
+      "name": "T5",
+      "location": "A304",
+      "area": "P3"
+    }
+  },
+  "destinations": {
+    "HALL_START": {
+      "label": "Hall Start",
+      "area": "P1",
+      "tag_id": 0,
+      "aliases": []
+    },
+    "A301": {
+      "label": "A301",
+      "area": "P1",
+      "tag_id": 1,
+      "aliases": [
+        "301"
+      ]
+    },
+    "A302": {
+      "label": "A302",
+      "area": "P2",
+      "tag_id": 2,
+      "aliases": [
+        "302"
+      ]
+    },
+    "A303": {
+      "label": "A303",
+      "area": "P2",
+      "tag_id": 3,
+      "aliases": [
+        "303"
+      ]
+    },
+    "DISCUSSION_ROOM": {
+      "label": "Discussion Room",
+      "area": "P3",
+      "tag_id": 4,
+      "aliases": []
+    },
+    "A304": {
+      "label": "A304",
+      "area": "P3",
+      "tag_id": 5,
+      "aliases": [
+        "304"
+      ]
+    }
+  }
+}

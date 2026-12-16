@@ -1,0 +1,50 @@
+{
+  "unchanged_navigation_files": [
+    "app.py",
+    "templates/index.html",
+    "static/css/test_app.css",
+    "static/css/natural_landmarks.css",
+    "natural_landmark_config.py",
+    "natural_landmark_integration.py",
+    "navigation/destination_voice.py",
+    "services/localization_service.py",
+    "services/natural_landmark_service.py",
+    "services/natural_navigation_service.py",
+    "services/recorded_navigation.py",
+    "services/route_store.py",
+    "routes/localization_routes.py",
+    "routes/route_data_routes.py",
+    "config/natural_building_map.json"
+  ],
+  "source_detection": "BTP_Wall_Optimized_V2.zip",
+  "source_navigation": "demoBTP(1).zip",
+  "changes": [
+    "README.md",
+    "START_HERE_MERGE.md",
+    "UPDATE_NOTES.md",
+    "config.py",
+    "services/obstacle_service.py",
+    "services/wall_feedback.py",
+    "services/wall_service.py",
+    "static/js/audio.js",
+    "static/js/test_app.js",
+    "tests/exact_merge_manifest.json",
+    "tests/exact_merge_runtime.json",
+    "tests/test_detection_integration.py",
+    "tests/test_frontend.js",
+    "tests/test_full_view_stop.py",
+    "tests/test_shared_audio.js",
+    "tests/test_wall_feedback.py"
+  ],
+  "removed": [
+    "services/directional_avoidance.py",
+    "tests/test_directional_avoidance.py"
+  ],
+  "validation": {
+    "python_tests": 84,
+    "fifo_audio_scenarios": 8,
+    "actual_models_flask": true,
+    "developer_ui_synthetic_apriltag_journey": true,
+    "js_syntax": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "areas": {
+    "F3_LIFT": {
+      "label": "Third floor lift",
+      "floor": "3",
+      "neighbors": [
+        "F4_LIFT"
+      ],
+      "transitions": {
+        "F4_LIFT": {
+          "kind": "lift"
+        }
+      }
+    },
+    "F4_LIFT": {
+      "label": "Fourth floor lift",
+      "floor": "4",
+      "neighbors": [
+        "F3_LIFT"
+      ],
+      "transitions": {
+        "F3_LIFT": {
+          "kind": "lift"
+        }
+      }
+    }
+  },
+  "tags": {
+    "100": {
+      "location": "Third floor lift",
+      "area": "F3_LIFT"
+    },
+    "101": {
+      "location": "Fourth floor lift",
+      "area": "F4_LIFT"
+    }
+  },
+  "destinations": {
+    "FOURTH_FLOOR_LIFT": {
+      "label": "Fourth floor lift",
+      "area": "F4_LIFT",
+      "tag_id": 101
+    }
+  }
+}

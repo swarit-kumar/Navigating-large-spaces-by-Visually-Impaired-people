@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indoor Navigation • Single-floor test</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/test_app.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mode_toggle.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/voice_start.css') }}">
+</head><body><section id="startOverlay" role="button" tabindex="0" aria-label="Tap anywhere to start the navigation"><div id="startText">Tap anywhere to start the navigation</div></section><section id="voiceScreen" class="hidden" aria-label="Voice destination screen"><button id="micButton" type="button" aria-label="Tap in the center of the screen to tell your destination"><img id="micImage" src="{{ url_for('static', filename='assets/mic.webp') }}" alt="" draggable="false"></button><p id="voiceStatus"></p></section><main id="appShell" class="hidden">
+<div class="mode-toggle" role="group" aria-label="Interface mode"><span class="mode-label">Mode</span><div class="mode-switch"><button id="modeNormalBtn" type="button" aria-pressed="true">Normal</button><button id="modeDeveloperBtn" type="button" aria-pressed="false">Developer</button></div><span id="modeAnnounce" class="sr-only" role="status" aria-live="polite"></span></div>
+<section class="card intro-card"><div><h1>Indoor Navigation</h1><p>Single-floor testing · natural landmarks + AprilTags</p></div><div class="location-banner"><span>Current checkpoint</span><strong id="locationValue">Not located</strong></div></section>
+<section class="card setup-bar">
+  <label>Saved layout <select id="layoutSelect"></select></label>
+  <input id="layoutName" aria-label="New layout name" placeholder="New layout name">
+  <button id="newLayoutBtn">New layout</button><button id="renameLayoutBtn" class="secondary">Rename current</button>
+  <a href="/data/export" download>Download route backup</a><label class="file-label">Import backup <input id="importFile" type="file" accept=".zip"></label><p id="dataSummary" class="small-note"></p>
+</section>
+<p id="message" role="status" aria-live="polite">Loading saved data…</p>
+<section class="grid-layout">
+  <div class="card video-card">
+    <div class="video-toolbar"><label for="cameraSelect">Camera</label><select id="cameraSelect"></select><button id="refreshCamerasBtn" class="secondary">Refresh</button></div>
+    <video id="video" autoplay playsinline muted aria-label="Camera preview"></video>
+    <div class="controls"><button id="cameraStartBtn">Start camera</button><button id="cameraStopBtn" class="secondary" disabled>Stop camera</button><label><input id="obstacleEnabled" type="checkbox" checked> Obstacle + wall detection</label></div>
+    <p class="small-note">Use the built-in webcam facing the walking direction. Camera access is only needed for capturing photos or live testing.</p>
+    <canvas id="captureCanvas" class="hidden"></canvas><canvas id="localizationCanvas" class="hidden"></canvas><canvas id="photoCanvas" class="hidden"></canvas>
+  </div>
+  <div class="card info-card"><h2>Live results</h2>
+    <p>Camera: <strong id="cameraStatus">Stopped</strong></p><p>AprilTag: <strong id="tagValue">—</strong></p><p>Landmark: <strong id="landmarkValue">—</strong></p><p>Location source: <strong id="sourceValue">—</strong></p><p>Facing direction: <strong id="headingValue">Assumed forward at start</strong></p>
+    <p>Obstacles: <strong id="detectionValue">Waiting</strong></p><p>Wall: <strong id="wallValue">Waiting</strong></p><p>Audio: <strong id="speechValue">Idle</strong> <button id="testVoiceBtn" class="secondary">Test voice</button></p>
+    <details><summary>Detection details</summary><p id="metrics">No frames yet.</p><ul id="objectsList"></ul><img id="wallPreview" class="hidden" alt="Wall segmentation preview"><label>Detection FPS limit <input id="detectionMaxFps" type="number" min="1" max="15" value="{{ detection_max_fps }}"></label></details>
+  </div>
+</section>
+<nav class="tabs" aria-label="Test workflow"><button data-tab="recordPanel" aria-pressed="true">1. Record Path</button><button data-tab="editPanel" aria-pressed="false">2. Saved data</button><button data-tab="navigatePanel" aria-pressed="false">3. Navigate</button></nav>
+<section class="card tab-panel" id="recordPanel">
+  <h2>Record a path as you walk</h2><p>Save a checkpoint at the start, <strong>at every corner before turning</strong>, and at the destination. Face the direction you arrived in while saving, then turn and walk to the next checkpoint.</p>
+  <div class="form-row"><input id="recordName" placeholder="Path name (optional)" aria-label="Path name"><label>Starting facing direction <select id="recordHeading" class="heading-options"></select></label><button id="recordStartBtn">Start recording</button><button id="recordFinishBtn" class="secondary">Finish recording</button><button id="recordUndoBtn" class="secondary">Undo last checkpoint</button></div>
+  <p id="recordStatus" aria-live="polite">No active recording.</p>
+  <form id="checkpointForm">
+    <div class="form-row"><label>Checkpoint <select id="recordExisting"></select></label><label>Name (optional) <input id="pointName" placeholder="Auto: P1, P2…"></label><label>Type <select id="pointKind"><option value="area">Area / landmark</option><option value="junction">Turn / junction</option><option value="tag">AprilTag checkpoint</option><option value="destination">Destination</option></select></label></div>
+    <div class="form-row"><label>Turn taken at the previous checkpoint <select id="recordTurn"><option value="forward">Forward / no turn</option><option value="left">Left</option><option value="right">Right</option><option value="back">Turn around (180°)</option></select></label><label>AprilTag IDs (optional) <input id="pointTags" placeholder="e.g. 42, 7"></label><button id="useTagBtn" type="button" class="secondary">Use visible tag</button></div>
+    <div class="form-row"><label><input id="pointPhoto" type="checkbox" checked> Save webcam landmark photo</label><label><input id="pointDestination" type="checkbox" checked> Allow as destination</label><button id="recordSaveBtn" type="submit">Save this checkpoint</button></div>
+  </form><ol id="recordSteps"></ol>
+  <details><summary>How to record turns and reverse views</summary><p>At the first checkpoint, face along your intended path and save. At the next checkpoint, select the turn you took when leaving the previous one. A U-shaped walk is a sequence of ordinary corners; use “Turn around” only when you actually reverse direction on the spot.</p><p>Connections are bidirectional. To improve the reverse journey, open Saved data at each checkpoint, face the other direction, choose the neighbour you are facing, and add another landmark view. AprilTag IDs identify places and can be in any order.</p><p>The starting direction uses the first recorded forward direction as a reference, not a compass. When extending an existing path, choose a saved connection in the starting-direction menu to align the new segment.</p></details>
+</section>
+<section class="card tab-panel hidden" id="editPanel">
+  <h2>Saved checkpoints, landmarks and connections</h2><p id="dataWarnings" class="small-note"></p>
+  <div class="table-wrap"><table><thead><tr><th>Checkpoint</th><th>Type</th><th>AprilTags</th><th>Photos</th><th>Neighbours</th><th>Destination</th></tr></thead><tbody id="nodeTable"></tbody></table></div>
+  <form id="nodeForm"><h3>Add or edit a checkpoint</h3>
+    <div class="form-row"><label>Checkpoint <select id="editNode"></select></label><label>Name <input id="editLabel" placeholder="Checkpoint name"></label><label>Type <select id="editKind"><option value="area">Area / landmark</option><option value="junction">Turn / junction</option><option value="tag">AprilTag checkpoint</option><option value="destination">Destination</option></select></label></div>
+    <div class="form-row"><label>AprilTag IDs <input id="editTags" placeholder="Comma-separated IDs"></label><label>Voice aliases <input id="editAliases" placeholder="e.g. room 301, lab"></label><label><input id="editDestination" type="checkbox" checked> Destination</label><button type="submit">Save checkpoint</button><button id="deleteNodeBtn" type="button" class="danger">Delete checkpoint</button></div>
+  </form>
+  <form id="viewForm"><h3>Directional landmark views for the selected checkpoint</h3><p>Select an existing checkpoint above. Face the chosen neighbour before taking a photo. Capture distinctive signs or objects, using different views for opposite directions.</p>
+    <div class="form-row"><label>Facing <select id="viewHeading" class="heading-options"></select></label><label>View name <input id="viewName" placeholder="e.g. poster facing reception"></label><label>Or upload photo <input id="viewFile" type="file" accept="image/*"></label><button type="submit">Add landmark view</button></div><div id="viewList" class="photo-list"></div>
+  </form>
+  <form id="edgeForm"><h3>Connect checkpoints (both directions)</h3>
+    <div class="form-row"><label>From <select id="edgeFrom"></select></label><label>To <select id="edgeTo"></select></label><label>Direction from “From” to “To” <select id="edgeHeading" class="heading-options"></select></label><label>Length in metres (optional) <input id="edgeDistance" type="number" min="0.1" step="0.1" placeholder="Default: equal cost"></label><button type="submit">Save connection</button></div>
+    <p class="small-note">Directions are relative to the layout’s first forward direction. Select an existing connection below to edit it. Reverse direction is calculated automatically.</p><ul id="edgeList"></ul>
+  </form>
+</section>
+<section class="card tab-panel hidden" id="navigatePanel">
+  <h2>Navigate using saved data</h2><div class="form-row"><label>Destination <select id="destinationSelect"></select></label><button id="voiceBtn">Speak destination</button><button id="navigateBtn">Start navigation</button><button id="stopNavBtn" class="secondary">Stop navigation</button><button id="repeatBtn" class="secondary">Repeat instruction</button></div>
+  <p id="navStatus">Select a destination. The first confirmed landmark or mapped tag locates you.</p><div id="navigationInstruction" class="navigation-instruction" aria-live="polite">No active route.</div><p id="routeText"></p>
+  <p class="small-note">At startup, face forward along your intended path. A recognised directional landmark supplies orientation; otherwise forward is assumed. Repeated frames confirm a tag—two different tags are not required. “Turn around” means rotate, then walk forward.</p>
+  <details><summary>Preview saved route without walking</summary><p>This preview checks stored connections and turns; it does not update live localisation.</p><div class="form-row"><label>Start <select id="previewStart"></select></label><label>Initial facing <select id="previewHeading"><option value="">Assume forward along first connection</option></select></label><button id="previewBtn">Preview to selected destination</button></div><ol id="previewSteps"></ol></details>
+</section>
+</main>
+<script src="{{ url_for('static', filename='js/mode_toggle.js') }}"></script>
+<script id="detectionSettings" type="application/json">{{ {'maxFps': detection_max_fps, 'maxFrameAgeMs': detection_max_frame_age_ms}|tojson }}</script>
+<script src="{{ url_for('static', filename='js/audio.js') }}"></script><script src="{{ url_for('static', filename='js/obstacle.js') }}"></script><script src="{{ url_for('static', filename='js/test_app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/voice_start.js') }}"></script>
+</body></html>

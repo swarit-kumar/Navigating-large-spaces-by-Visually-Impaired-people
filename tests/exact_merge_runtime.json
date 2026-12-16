@@ -1,0 +1,59 @@
+{
+  "actual_yolo_and_segformer": true,
+  "requests": [
+    {
+      "elapsed_ms": 2956.2,
+      "wall_state": "UNKNOWN",
+      "timings": {
+        "decode_ms": 1.0,
+        "yolo_ms": 979.6,
+        "wall_total_ms": 1971.6,
+        "decision_ms": 0.0,
+        "preprocess_ms": 7.9,
+        "model_ms": 148.7,
+        "resize_argmax_ms": 90.7,
+        "geometry_feedback_ms": 4.1,
+        "preview_encode_ms": 3.7
+      },
+      "speech_messages": []
+    },
+    {
+      "elapsed_ms": 288.9,
+      "wall_state": "UNKNOWN",
+      "timings": {
+        "decode_ms": 0.5,
+        "yolo_ms": 33.0,
+        "wall_total_ms": 253.9,
+        "decision_ms": 0.0,
+        "preprocess_ms": 6.6,
+        "model_ms": 134.7,
+        "resize_argmax_ms": 101.9,
+        "geometry_feedback_ms": 3.4,
+        "preview_encode_ms": 3.5
+      },
+      "speech_messages": []
+    },
+    {
+      "elapsed_ms": 273.8,
+      "wall_state": "CENTER_MEDIUM",
+      "timings": {
+        "decode_ms": 0.5,
+        "yolo_ms": 19.8,
+        "wall_total_ms": 252.0,
+        "decision_ms": 0.0,
+        "preprocess_ms": 6.3,
+        "model_ms": 140.4,
+        "resize_argmax_ms": 93.1,
+        "geometry_feedback_ms": 3.4,
+        "preview_encode_ms": 3.7
+      },
+      "speech_messages": [
+        {
+          "source": "wall",
+          "text": "Wall ahead. Slow down."
+        }
+      ]
+    }
+  ],
+  "home_and_data_routes": true
+}

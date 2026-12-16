@@ -1,0 +1,5 @@
+.natural-landmark-card { margin-top: 1rem; }
+.natural-landmark-card details { margin-top: .8rem; }
+.natural-landmark-card summary { cursor: pointer; }
+.natural-landmark-card select { max-width: 100%; padding: .5rem; margin: .5rem 0; }
+#naturalInstruction { font-weight: 600; }

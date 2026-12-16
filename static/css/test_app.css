@@ -1,0 +1,15 @@
+#appShell {max-width:1440px;margin:auto} h1 {font-size:28px;margin:0 0 8px} h2 {font-size:22px} h3 {margin-top:24px} p {line-height:1.5}
+input {padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:15px;max-width:100%}
+input[type=checkbox] {width:18px;height:18px;vertical-align:middle;accent-color:var(--accent-dark)}
+select {max-width:100%;background:white;color:var(--text)} label {display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+button {background:#087c47;border-color:#087c47} button.secondary {background:white;color:#145e39} button.danger {background:#b42318;border-color:#b42318}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {outline:3px solid #143b73;outline-offset:3px}
+.setup-bar,.form-row {display:flex;gap:12px;align-items:center;flex-wrap:wrap}.setup-bar {margin-bottom:12px}#dataSummary {width:100%;margin:0}
+.form-row {margin:14px 0}.tabs {display:flex;gap:10px;margin:24px 0 12px;flex-wrap:wrap}.tabs button[aria-pressed=false] {background:white;color:#145e39}
+.tab-panel {margin-bottom:20px}#video {min-height:220px;max-height:440px;object-fit:contain}
+#message {padding:12px 16px;background:#fff;border-left:4px solid var(--accent-dark);border-radius:6px}#message.error {border-color:#b42318;color:#b42318}
+.table-wrap {overflow-x:auto}table {width:100%;border-collapse:collapse;text-align:left}td,th {border-bottom:1px solid var(--border);padding:12px 10px}th {background:#eefbf3}
+.photo-list {display:flex;flex-wrap:wrap;gap:16px}.photo-card {max-width:280px;padding:10px;border:1px solid var(--border);border-radius:10px}.photo-card img {width:100%;border-radius:8px}.photo-card button {margin-top:8px}
+#edgeList li {padding:8px 0}#edgeList button {margin-left:8px}summary {cursor:pointer;font-weight:bold;padding:10px 0}.small-note {opacity:1;color:#476454}
+.file-label input {max-width:240px;padding:4px}#recordStatus {font-weight:bold}#recordSteps li,#previewSteps li {padding:6px 0}
+@media(max-width:650px) {#appShell {padding:12px}.form-row>label {width:100%}.form-row input:not([type=checkbox]),.form-row select {width:100%}h1 {font-size:24px}}
